@@ -3,20 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Amanda's Fashion - Catálogo de pañoletas y accesorios de moda femenina">
     <title>Amanda's Fashion - Catálogo de Pañoletas</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #d4a373;
-            --secondary-color: #faedcd;
+            --primary-color: #a67c52;
+            --secondary-color: #f5e6d3;
             --text-color: #333;
             --text-light: #666;
-            --bg-color: #fefae0;
+            --bg-color: #faf8f3;
             --white: #ffffff;
             --whatsapp-green: #25d366;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Poppins', sans-serif;
@@ -26,17 +29,17 @@
         }
 
         header {
-            background-color: var(--white);
-            padding: 0.6rem 1rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #8b6f47 100%);
+            padding: 0.35rem 1rem;
             text-align: center;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 12px rgba(166, 124, 82, 0.15);
             position: sticky;
             top: 0;
             z-index: 100;
         }
 
         .logo-container {
-            max-width: 150px;
+            max-width: 110px;
             margin: 0 auto;
         }
 
@@ -47,50 +50,50 @@
         }
 
         .subtitle {
-            font-size: 0.65rem;
-            color: var(--text-light);
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.9);
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: 400;
-            margin-top: 0.2rem;
+            letter-spacing: 1.2px;
+            font-weight: 500;
+            margin-top: 0.1rem;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 1.5rem 1rem;
+            padding: 1rem 0.8rem;
         }
 
         .product-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
+            gap: 0.8rem;
         }
 
-        @media (min-width: 768px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
-        @media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; } }
+        @media (min-width: 768px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; } }
+        @media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; } }
 
         .product-card {
             background: var(--white);
-            border-radius: 12px;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
             transition: all 0.3s ease;
             display: flex;
             flex-direction: column;
-            border: 1px solid rgba(212, 163, 115, 0.1);
+            border: 1px solid rgba(166, 124, 82, 0.08);
         }
         
         .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(212, 163, 115, 0.1);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(166, 124, 82, 0.12);
         }
 
         .product-image-container {
             position: relative;
             width: 100%;
             padding-top: 100%;
-            background-color: #fcfcfc;
+            background: linear-gradient(135deg, #f9f7f4 0%, #f5f2ed 100%);
             overflow: hidden;
         }
 
@@ -102,37 +105,49 @@
             height: 100%;
             object-fit: cover;
             cursor: pointer;
-            transition: transform 0.5s ease;
+            transition: transform 0.4s ease;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
         }
         
-        .product-card:hover .product-image { transform: scale(1.05); }
+        .product-card:hover .product-image { transform: scale(1.04); }
 
         .product-info {
-            padding: 1rem;
+            padding: 0.8rem;
             text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .product-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.6rem;
+            gap: 0.4rem;
         }
 
         .product-code {
-            font-size: 0.7rem;
-            color: var(--primary-color);
+            font-size: 0.65rem;
+            color: var(--white);
             text-transform: uppercase;
             font-weight: 700;
-            letter-spacing: 1px;
-            background: var(--secondary-color);
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
+            letter-spacing: 0.8px;
+            background: var(--primary-color);
+            padding: 0.15rem 0.4rem;
+            border-radius: 3px;
+            flex-shrink: 0;
         }
 
         .product-price {
-            font-size: 1.1rem;
-            color: var(--text-color);
+            font-size: 1rem;
+            color: var(--primary-color);
             font-weight: 700;
         }
 
@@ -143,27 +158,29 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0.7rem;
-            border-radius: 6px;
-            font-size: 0.8rem;
+            padding: 0.6rem;
+            border-radius: 5px;
+            font-size: 0.75rem;
             font-weight: 600;
-            gap: 6px;
+            gap: 5px;
             transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
         }
         
         .whatsapp-btn:hover {
             background-color: #1ebe57;
-            transform: scale(1.02);
+            transform: scale(1.03);
         }
         
-        .whatsapp-icon { width: 16px; height: 16px; fill: currentColor; }
+        .whatsapp-icon { width: 14px; height: 14px; fill: currentColor; }
 
         #modal {
             display: none;
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background: rgba(0,0,0,0.9);
+            background: rgba(0,0,0,0.92);
             z-index: 2000;
             justify-content: center;
             align-items: center;
@@ -176,8 +193,8 @@
         #modal img {
             max-width: 95%;
             max-height: 90vh;
-            border-radius: 8px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            border-radius: 6px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.6);
             transform: scale(0.9);
             transition: transform 0.3s ease;
         }
@@ -186,15 +203,20 @@
         
         .close-modal {
             position: absolute;
-            top: 20px; right: 20px;
+            top: 15px; right: 15px;
             color: white;
-            font-size: 30px;
+            font-size: 28px;
             cursor: pointer;
             z-index: 2100;
-            background: rgba(0,0,0,0.3);
-            width: 40px; height: 40px;
+            background: rgba(0,0,0,0.4);
+            width: 36px; height: 36px;
             display: flex; justify-content: center; align-items: center;
             border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(0,0,0,0.6);
         }
     </style>
 </head>
@@ -202,7 +224,7 @@
 
 <header>
     <div class="logo-container">
-        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663468259484/xkbKzlzivecPMnea.png" alt="Amanda's Fashion Logo" class="logo-img">
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663468259484/xkbKzlzivecPMnea.png" alt="Amanda's Fashion Logo" class="logo-img" loading="eager">
     </div>
     <p class="subtitle">Catálogo de Pañoletas</p>
 </header>
@@ -356,26 +378,49 @@
 
     function renderProducts() {
         grid.innerHTML = '';
-        productos.forEach(p => {
+        productos.forEach((p, idx) => {
             const card = document.createElement('div');
             card.className = 'product-card';
             const waMessage = encodeURIComponent(`Hola! Me interesa la pañoleta código: ${p.cod}. Precio: ${PRECIO_UNICO}`);
             const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
+            
+            const img = document.createElement('img');
+            img.src = p.img;
+            img.alt = `Pañoleta ${p.cod}`;
+            img.loading = idx < 8 ? 'eager' : 'lazy';
+            img.className = 'product-image';
+            img.onclick = () => openModal(p.img);
 
-            card.innerHTML = `
-                <div class="product-image-container">
-                    <img src="${p.img}" class="product-image" onclick="openModal('${p.img}')" alt="Pañoleta ${p.cod}">
-                </div>
-                <div class="product-info">
-                    <div class="product-header">
-                        <span class="product-code">CÓD: ${p.cod}</span>
-                        <span class="product-price">${PRECIO_UNICO}</span>
-                    </div>
-                    <a href="${waUrl}" class="whatsapp-btn" target="_blank">
-                        ${waIcon} Pedir
-                    </a>
-                </div>
-            `;
+            const imgContainer = document.createElement('div');
+            imgContainer.className = 'product-image-container';
+            imgContainer.appendChild(img);
+
+            const code = document.createElement('span');
+            code.className = 'product-code';
+            code.textContent = `CÓD: ${p.cod}`;
+
+            const price = document.createElement('span');
+            price.className = 'product-price';
+            price.textContent = PRECIO_UNICO;
+
+            const header = document.createElement('div');
+            header.className = 'product-header';
+            header.appendChild(code);
+            header.appendChild(price);
+
+            const btn = document.createElement('a');
+            btn.href = waUrl;
+            btn.className = 'whatsapp-btn';
+            btn.target = '_blank';
+            btn.innerHTML = waIcon + ' Pedir';
+
+            const info = document.createElement('div');
+            info.className = 'product-info';
+            info.appendChild(header);
+            info.appendChild(btn);
+
+            card.appendChild(imgContainer);
+            card.appendChild(info);
             grid.appendChild(card);
         });
     }
@@ -384,11 +429,12 @@
         modalImg.src = src;
         modal.style.display = 'flex';
         setTimeout(() => modal.classList.add('show'), 10);
+        document.body.style.overflow = 'hidden';
     }
 
     function close() {
         modal.classList.remove('show');
-        setTimeout(() => modal.style.display = 'none', 300);
+        setTimeout(() => { modal.style.display = 'none'; document.body.style.overflow = 'auto'; }, 300);
     }
 
     closeModal.onclick = close;
